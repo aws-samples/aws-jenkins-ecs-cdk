@@ -40,3 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade CDK to 2.88.0
 - Updated the Jenkins Configuration Plugin.
 - Updated README and steps.
+
+## [Unreleased]
+
+### Changed
+
+- Jenkins controller image moved from `lts-jdk11` to `2.580.3-lts-jdk21`; agent image from `latest-jdk11` to `3398.v6017b_7079644-2-jdk21`. Jenkins no longer supports Java 11 or 17.
+- Plugins: configuration-as-code 2165.vcf993974c8eb_, workflow-aggregator 608.v67378e9d3db_1, amazon-ecs 1.50, pipeline-aws 779.v9ca_09b_01e5f3, git 5.11.1, github 1.48.0, job-dsl 3759.v91c1108cc4dd.
+- Removed the deprecated `agentProtocols` setting from `jenkins.yaml`.
+- `jenkins.yaml` is installed as `jenkins.yaml.override`, so the image config replaces the copy kept on EFS.
+- Controller task role can call `ecs:ListTagsForResource` on task definitions, required by amazon-ecs 1.47 and later.

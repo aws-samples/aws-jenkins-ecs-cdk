@@ -1,5 +1,5 @@
 ARG PRIVATE_ROOT_CA
-FROM jenkins/inbound-agent:latest-jdk11
+FROM jenkins/inbound-agent:3398.v6017b_7079644-2-jdk21
 
 USER root
 RUN apt-get update && apt-get install curl unzip jq -y
