@@ -1,8 +1,7 @@
-configuration-as-code:1647.ve39ca_b_829b_42
-workflow-aggregator:590.v6a_d052e5a_a_b_5
-amazon-ecs:1.41
-pipeline-aws:1.43
-git:4.14.1
-github:1.36.0
-job-dsl:1.81
-
+configuration-as-code:2165.vcf993974c8eb_
+workflow-aggregator:608.v67378e9d3db_1
+amazon-ecs:1.50
+pipeline-aws:779.v9ca_09b_01e5f3
+git:5.11.1
+github:1.48.0
+job-dsl:3759.v91c1108cc4dd

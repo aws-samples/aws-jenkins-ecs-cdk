@@ -13,8 +13,6 @@ jenkins:
         value: ${TEAM1_APP1_DEV_WORKLOAD_ACCOUNT}
       - key: TEAM1_APP1_DEV_WORKLOAD_JENKINS_ROLE
         value: ${TEAM1_APP1_DEV_WORKLOAD_JENKINS_ROLE}
-  agentProtocols:
-    - JNLP4-connect
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false

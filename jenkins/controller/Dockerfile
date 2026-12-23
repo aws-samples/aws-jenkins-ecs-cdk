@@ -1,9 +1,10 @@
 ARG PRIVATE_ROOT_CA
-FROM jenkins/jenkins:lts-jdk11
+FROM jenkins/jenkins:2.580.3-lts-jdk21
 
 USER root
 RUN apt-get update && apt-get install -y
-COPY --chown=jenkins:jenkins config/jenkins.yaml /usr/share/jenkins/ref/jenkins.yaml
+# .override: replace the copy persisted on EFS so config changes in this repo take effect
+COPY --chown=jenkins:jenkins config/jenkins.yaml /usr/share/jenkins/ref/jenkins.yaml.override
 COPY --chown=jenkins:jenkins config/custom.groovy /usr/share/jenkins/ref/init.groovy.d/custom.groovy
 COPY --chown=jenkins:jenkins config/plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN echo 2.0 > /usr/share/jenkins/ref/jenkins.install.UpgradeWizard.state

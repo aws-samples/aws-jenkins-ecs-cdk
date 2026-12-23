@@ -417,6 +417,16 @@ export class CdkInfraStack extends cdk.Stack {
               new iam.PolicyStatement({
                 effect: iam.Effect.ALLOW,
                 actions: [
+                  // amazon-ecs plugin >= 1.47 reads task definition tags before reusing a definition
+                  "ecs:ListTagsForResource"
+                ],
+                resources: [
+                  `arn:aws:ecs:${this.region}:${this.account}:task-definition/*`
+                ],
+              }),
+              new iam.PolicyStatement({
+                effect: iam.Effect.ALLOW,
+                actions: [
                   "ecs:RunTask"
                 ],
                 conditions: {
