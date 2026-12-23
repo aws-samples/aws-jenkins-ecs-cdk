@@ -69,7 +69,6 @@ export class CdkPipelineStack extends cdk.Stack {
       synth: new CodeBuildStep(`${this.stackName}-synth`, {
         projectName: `${this.stackName}-synth`,
         input: CodePipelineSource.codeCommit(repo, "main"),
-        installCommands: ["npm install -g aws-cdk"],
         commands: ["cd cdk", "npm ci", "npm run test", "npm run build", "npx cdk synth"],
         primaryOutputDirectory: "cdk/cdk.out",
         buildEnvironment: {
